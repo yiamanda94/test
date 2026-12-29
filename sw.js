@@ -1,5 +1,5 @@
 // 離線功能：有網路時抓最新版，沒網路或超過 4 秒改用已存的版本。改版時 CACHE 名稱要跟著改。
-const CACHE='lot-014';
+const CACHE='lot-015';
 const FILES=['./','index.html','m.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('lot-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
